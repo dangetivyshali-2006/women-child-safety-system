@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Women & Child Safety System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<style>
+/* TERMS PAGE SPECIFIC STYLES */
+.termsBackground {
+  background: url("tb.png") no-repeat center center/cover;
+  min-height: 100vh;
+  display: flex;
+  justify-content: flex-start; /* Box stays on the left */
+  align-items: center;
+  padding-left: 50px; /* Adjust distance from left edge */
+  flex-direction: column;
+}
+
+
+.termsTitle {
+  text-align: center; /* Top center title */
+  width: 100%;
+  color: white;
+  margin-bottom: 30px;
+  font-size: 36px;
+  font-weight: bold;
+}
+
+.termsBox {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 25px;
+  border-radius: 10px;
+  width: 400px; /* Adjust box size */
+  box-shadow: 0 0 15px rgba(0,0,0,0.3);
+}
+
+.agreeBox {
+  display: flex;
+  align-items: center;
+  gap: 5px; /* Reduce space between checkbox and text */
+  margin: 15px 0;
+}
+body{
+overflow:auto;
+font-family:Arial;
+margin:0;
+}
+
+.page{
+display:none;
+}
+
+.page.active{
+display:flex;
+
+}
+
+/* HEADER */
+
+.header{
+position:absolute;
+top:10px;
+left:50%;
+transform:translateX(-50%);
+display:flex;
+align-items:center;
+justify-content:center;
+gap:5px;
+width:100%;
+z-index:1;
+
+}
+
+.header img{
+width:40px;
+}
+.header h3{
+font-size:30px;
+color:#ff4d6d;
+font-weight:bold;
+letter-spacing:1px;
+text-align:center;
+}
+/* LOGIN */
+
+.loginBox{
+background:#E6F6FA;
+padding:25px;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+width:300px;
+text-align:center;
+position:relative;
+z-index:2;
+
+}
+
+input{
+width:90%;
+padding:10px;
+margin:10px;
+border-radius:5px;
+border:1px solid #ff6f91;
+}
+
+button{
+padding:10px;
+border:none;
+border-radius:5px;
+background:#ff4d6d;
+color:white;
+cursor:pointer;
+width:95%;
+}
+
+
+
+/* REGISTER */
+
+.registerContainer{
+display:flex;
+background:white;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+overflow:hidden;
+width:650px;
+max-width:95%;
+}
+
+.imageSide{
+flex:1;
+background:#f5f5f5;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.imageSide img{
+width:200px;
+}
+
+.formSide{
+flex:1;
+padding:25px;
+text-align:center;
+}
+
+
+/* HOME PAGE BACKGROUND */
+
+#homePage{
+background:url("bg.png");
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+width:100%;
+height:100vh;
+
+display:flex;
+justify-content:center;
+align-items:center;
+}
+#homePage .card {
+    padding: 10px;      /* smaller padding inside buttons */
+    border-radius: 8px; /* slightly smaller corners */
+}
+
+#homePage .card img {
+    width: 40px;        /* smaller icon images */
+}
+
+#homePage .card p {
+    font-size: 14px;    /* smaller text */
+    margin-top: 5px;    /* less space above text */
+}
+.heartbeatBox{
+position:fixed;
+bottom:70px;   /* above logout button */
+left:50%;
+transform:translateX(-50%);
+background:#fff0f5;
+padding:6px 15px;
+border-radius:20px;
+font-size:14px;
+font-weight:bold;
+color:#ff3366;
+box-shadow:0 0 6px gray;
+z-index:9999;
+display:none;
+}
+
+#homePage .logoutButton {
+    display: none;  /* Hidden by default */
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 95%;       /* same as Continue button */
+    padding: 10px;
+    font-size: 16px;
+    background: #ff4d6d;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: center;
+    box-shadow: 0 0 10px gray;
+    z-index: 9999;
+}
+
+
+.welcomeBox{
+background:#ffe6f0;
+padding:12px;
+border-radius:8px;
+margin-bottom:20px;
+color:#ff3399;
+font-weight:bold;
+}
+
+.menu{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+}
+
+.card{
+background:white;
+padding:15px;
+border-radius:10px;
+box-shadow:0 0 8px gray;
+cursor:pointer;
+transition:0.3s;
+text-align:center;
+}
+
+.card:hover{
+transform:scale(1.08);
+}
+
+.card img{
+width:60px;
+}
+
+.card p{
+font-weight:bold;
+margin-top:8px;
+}
+
+@media(max-width:600px){
+.registerContainer{
+flex-direction:column;
+}
+}
+/* TERMS PAGE BACKGROUND */
+
+#termsPage{
+background:url("tb.png");
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+width:100%;
+height:100vh;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+
+/* LOGIN PAGE BACKGROUND */
+
+#loginPage{
+background:url("background.png");
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+width:100%;
+height:100vh;
+justify-content:center;
+align-items:center;
+}
+
+/* REGISTER PAGE BACKGROUND */
+
+#registerPage{
+background:url("back.png");
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+width:100%;
+height:100vh;
+justify-content:center;
+align-items:center;
+}
+/* MAP SIZE */
+#mapContainer{
+display:flex;
+justify-content:center;
+width:100%;
+}
+
+#map{
+height:80vh;
+width:95%;
+max-width:600px;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+}
+#mapPage{
+background:#f2f2f2;
+width:100%;
+height:100vh;     /* Full screen */
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+
+</style>
+</head>
+
+<body>
+<!----------main page-------->
+<div class="header">
+<img src="logo1.png">
+<h3>Women & Child Safety System</h3>
+</div>
+<!-- TERMS PAGE -->
+
+<div id="termsPage" class="page active">
+
+<div class="loginBox">
+
+<h2>Terms & Conditions</h2>
+
+<p>1. This application is designed to improve the safety of women and children.</p>
+
+<p>2. The app may collect location information to send emergency alerts.</p>
+
+<p>3. Users must give correct emergency contact details.</p>
+
+<p>4. The system should only be used in real emergencies.</p>
+
+<p>5. Misuse of the system may lead to restriction.</p>
+
+<p>6. Developers are not responsible for network delays.</p>
+
+<br>
+
+<label>
+<input type="checkbox" id="agree">
+    Yes I agree to the Terms and Conditions
+</label>
+
+<br><br>
+
+<button onclick="approveTerms()">Continue</button>
+
+</div>
+</div>
+
+<!-- LOGIN PAGE -->
+
+<div id="loginPage" class="page">
+
+<div class="loginBox">
+
+<h2>Login</h2>
+<style>
+.loginBox h2{
+color:#ff4d6d;
+}
+input{
+border:1px solid#ff6f91;
+}
+.logoutButton {
+    position: fixed;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px; /* small button */
+    padding: 5px;
+    font-size: 12px;
+    box-shadow: 0 0 5px gray;
+    z-index: 9999;
+}
+
+.logoutButton img {
+    width: 20px;
+}
+
+.logoutButton p {
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+</style>
+<input id="loginUser" placeholder="Username"
+onkeypress="if(event.key==='Enter') document.getElementById('loginPass').focus()">
+
+<input type="password" id="loginPass" placeholder="Password"
+onkeypress="if(event.key==='Enter') login()">
+
+<button onclick="login()">Login</button>
+
+<br><br>
+
+
+<a onclick="showPage('registerPage')">Create Account</a>
+
+<br><br>
+
+<a onclick="showPage('forgotPage')">Forgot Password?</a>
+
+</div>
+
+</div>
+
+<!-- REGISTER PAGE -->
+
+<div id="registerPage" class="page">
+
+
+<div class="registerContainer">
+
+<div class="imageSide">
+<img src="logo.png">
+</div>
+
+<div class="formSide">
+
+<h2>Register</h2>
+
+<input id="regUser" placeholder="Username"
+onkeypress="if(event.key==='Enter') document.getElementById('regPass').focus()">
+
+<input type="password" id="regPass" placeholder="Password"
+onkeypress="if(event.key==='Enter') document.getElementById('regPhone').focus()">
+
+<input id="regPhone" placeholder="Phone Number" maxlength="10"
+oninput="this.value=this.value.replace(/[^0-9]/g,'')"
+onkeypress="if(event.key==='Enter') register()">
+<input id="momPhone" placeholder="Mother Phone Number " maxlength="10"
+oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+
+<input id="dadPhone" placeholder="Father Phone Number " maxlength="10"
+oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+
+<button onclick="register()">Register</button>
+
+<br><br>
+
+<a onclick="showPage('loginPage')">Back to Login</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- FORGOT PASSWORD -->
+
+<div id="forgotPage" class="page">
+
+<div class="termsBox">
+
+<h2>Reset Password</h2>
+
+<input id="forgotUser" placeholder="Username">
+
+<input type="password" id="newPass" placeholder="New Password">
+
+<button onclick="resetPassword()">Reset</button>
+
+<br><br>
+
+<a onclick="showPage('loginPage')">Back</a>
+
+</div>
+
+</div>
+
+<!-- HOME PAGE -->
+
+<div id="homePage" class="page">
+<!-- HOME PAGE LOGOUT BUTTON -->
+<div id="heartbeatBox"class="heartbeatBox">
+❤️ <span id="heartbeatValue">72</span> BPM
+</div>
+
+<button class="logoutButton" onclick="logout()">Logout</button>
+
+
+<div class="homeContainer">
+
+<div class="welcomeBox">
+Welcome <span id="usernameDisplay"></span>
+</div>
+
+<div class="menu">
+<div class="card" onclick="showPage('mapPage')">
+<img src="safety.png">
+<p>Safety Map</p>
+</div>
+<div class="card" onclick="sendSOS()">
+<img src="sos.png">
+<p>SOS Alert</p>
+</div>
+
+<div class="card" onclick="callPolice()">
+<img src="police.png">
+<p>Call Police</p>
+</div>
+<audio id="dialSound" src="dial.mp3.ogg"></audio>
+
+<div class="card" onclick="shareLocation()">
+<img src="loc.png">
+<p>Share Location</p>
+</div>
+
+<div class="card" onclick="toggleSiren()">
+<img src="siren.png">
+<audio id="sirenSound" src="siren.mp3.ogg"></audio>
+<p>Siren</p>
+</div>
+<div class="card" onclick="openCamera()">
+<img src="cam.png">
+<p>Camera</p>
+</div>
+<div class="card" onclick="startParentMonitoring()">
+    <img src="parent.png">
+    <p>Parental Monitoring</p>
+</div>
+<div class="card" onclick="startVoiceSOS()">
+<img src="voice.png">
+<p>Voice SOS</p>
+</div>
+</div>
+</div>
+</div>
+<!-- MAP PAGE -->
+<div id="mapPage" class="page">
+
+<div style="text-align:center; padding:20px;">
+<h2>📍 Geofence Safety Map</h2>
+<div id="mapContainer">
+<div id="map"></div>
+</div>
+<br>
+<button onclick="closeMap()">Back</button>
+</div>
+</div>
+
+
+<script>
+let map;
+let userMarker;
+let geoCircle;
+let nearestMarker;
+let routeLine;
+let voiceDetectionStarted = false;
+let voiceRecognition = null;
+let shakeCooldown = false;
+
+let policeStations = [
+
+{name:"One Town Police Station", lat:16.515575, lon:80.6132442},
+{name:"2 Town Police Station", lat:16.5262451, lon:80.6111284},
+{name:"Governorpeta Police Station", lat:16.5138158, lon:80.6247863},
+{name:"Machavaram Police Station", lat:16.5132203, lon:80.6615918},
+{name:"Patamata Police Station", lat:16.4991485, lon:80.6716666},
+{name:"Penamaluru Police Station", lat:16.4845596, lon:80.6898459},
+{name:"SN Puram Police Station", lat:16.5241137, lon:80.6316974},
+{name:"Nunna Police Station", lat:16.5471456, lon:80.6493949},
+{name:"Bhavanipuram Police Station", lat:16.5386356, lon:80.5949054},
+{name:"Mahila Police Station", lat:16.5019606, lon:80.6382947}
+
+];
+function getNearestPolice(lat, lon){
+
+let nearest = null;
+let minDistance = Infinity;
+
+policeStations.forEach(function(station){
+
+let distance = map.distance([lat,lon],[station.lat,station.lon]);
+
+if(distance < minDistance){
+minDistance = distance;
+nearest = station;
+}
+
+});
+
+return nearest;
+
+}
+
+
+let watchID = null;
+ let outsideAlertSent = false;
+
+let safeLat = 16.5062;   // example safe zone latitude
+let safeLon = 80.6480;   // example safe zone longitude
+let safeRadius = 100;    // meters
+
+function approveTerms(){
+
+let check=document.getElementById("agree");
+
+if(check.checked){
+showPage("loginPage");
+}else{
+alert("Please agree to the terms and conditions first");
+}
+
+}
+
+function register(){
+
+let user=document.getElementById("regUser").value.trim()
+let pass=document.getElementById("regPass").value.trim()
+let phone=document.getElementById("regPhone").value.trim()
+let mom=document.getElementById("momPhone").value.trim()
+let dad=document.getElementById("dadPhone").value.trim()
+
+if(user=="" || pass=="" || phone==""){
+alert("Please fill all fields")
+return
+}
+
+if(phone.length!=10){
+alert("Phone number must be 10 digits")
+return
+}
+
+let users=JSON.parse(localStorage.getItem("users")) || []
+
+// check duplicate phone
+let phoneExists=users.find(u=>u.phone===phone)
+
+if(phoneExists){
+alert("This phone number is already registered")
+return
+}
+
+// check duplicate username
+let userExists=users.find(u=>u.username===user)
+
+if(userExists){
+alert("Username already exists")
+return
+}
+users.push({
+username:user,
+password:pass,
+phone:phone,
+mom:mom,
+dad:dad
+})
+
+
+localStorage.setItem("users",JSON.stringify(users))
+
+alert("Registration Successful")
+
+document.getElementById("regUser").value=""
+document.getElementById("regPass").value=""
+document.getElementById("regPhone").value=""
+document.getElementById("momPhone").value=""
+document.getElementById("dadPhone").value=""
+showPage("loginPage")
+
+}
+
+
+
+function login(){
+
+let user=document.getElementById("loginUser").value
+let pass=document.getElementById("loginPass").value
+
+let users=JSON.parse(localStorage.getItem("users")) || []
+
+let validUser=users.find(u=>u.username===user && u.password===pass)
+
+if(validUser){
+
+document.getElementById("usernameDisplay").innerText=user
+
+document.getElementById("loginUser").value=""
+document.getElementById("loginPass").value=""
+
+showPage("homePage")
+
+}else{
+
+alert("Invalid Login")
+
+}
+
+}
+
+function resetPassword(){
+
+let user=document.getElementById("forgotUser").value
+let newPass=document.getElementById("newPass").value
+
+let users=JSON.parse(localStorage.getItem("users")) || []
+
+let foundUser=users.find(u=>u.username===user)
+
+if(foundUser){
+
+foundUser.password=newPass
+
+localStorage.setItem("users",JSON.stringify(users))
+
+alert("Password Updated")
+
+showPage("loginPage")
+
+}else{
+
+alert("User not found")
+
+}
+
+}
+
+
+function sendSOS(){
+let confirmSOS = confirm("🚨 Send Emergency SOS Alert to Control Room?");
+
+if(confirmSOS){
+
+let now = new Date();
+let time = now.toLocaleTimeString();
+let date = now.toLocaleDateString();
+
+if(navigator.geolocation){
+
+navigator.geolocation.getCurrentPosition(function(position){
+
+let lat = position.coords.latitude;
+let lon = position.coords.longitude;
+
+alert("🚨 SOS ALERT SENT\n\nDate: " + date + 
+"\nTime: " + time + 
+"\n\nLocation:\nLatitude: " + lat + 
+"\nLongitude: " + lon + 
+"\n\nControl Room Notified (Dummy)");
+
+});
+
+}else{
+
+alert("Location service not available");
+
+}
+
+}
+
+}
+function callPolice() {
+    let confirmCall = confirm("Do you want to call Police Emergency (100)?");
+
+    if(confirmCall){
+        let sound = document.getElementById("dialSound");
+        sound.currentTime = 0;
+        sound.play();
+
+        // Show "Connecting" using non-blocking method
+        console.log("📞 Connecting to Police Control Room... (Dummy)");
+        // Or you can show it in the page using a div
+        let connectingDiv = document.createElement("div");
+        connectingDiv.innerText = "📞 Connecting to Police Control Room... (Dummy)";
+        connectingDiv.style.position = "fixed";
+        connectingDiv.style.top = "20px";
+        connectingDiv.style.left = "50%";
+        connectingDiv.style.transform = "translateX(-50%)";
+        connectingDiv.style.backgroundColor = "#ffe6f0";
+        connectingDiv.style.padding = "10px 20px";
+        connectingDiv.style.border = "2px solid #ff4d6d";
+        connectingDiv.style.borderRadius = "8px";
+        connectingDiv.style.zIndex = "9999";
+        document.body.appendChild(connectingDiv);
+
+        // After 5 seconds, stop the dial sound and show final alert
+        setTimeout(function(){
+            sound.pause();
+            sound.currentTime = 0;
+
+            // Remove connecting div
+            document.body.removeChild(connectingDiv);
+
+            // Show final alert
+            alert("📞 Call Sent to Police (Dummy)");
+
+            // Redirect to actual call
+            window.location.href = "tel:100";
+
+        }, 5000);
+    }
+}
+
+function shareLocation(){
+if(navigator.geolocation){
+
+navigator.geolocation.getCurrentPosition(function(position){
+
+let lat = position.coords.latitude;
+let lon = position.coords.longitude;
+alert("🚨 Emergency Alert Sent to Control Room\nLocation:\n" + lat + ", " + lon);
+
+});
+
+}
+
+}
+let sirenPlaying = false;
+
+function toggleSiren(){
+
+let siren = document.getElementById("sirenSound");
+
+if(sirenPlaying == false){
+
+siren.loop = true;
+siren.play();
+sirenPlaying = true;
+
+}else{
+
+siren.pause();
+siren.currentTime = 0;
+sirenPlaying = false;
+
+}
+
+}
+let lastX = null;
+let lastY = null;
+let lastZ = null;
+let shakeThreshold = 20;
+
+if(window.DeviceMotionEvent){
+
+window.addEventListener("devicemotion", function(event){
+
+let acc = event.accelerationIncludingGravity;
+
+if(lastX !== null){
+
+let deltaX = Math.abs(lastX - acc.x);
+let deltaY = Math.abs(lastY - acc.y);
+let deltaZ = Math.abs(lastZ - acc.z);
+
+if(deltaX + deltaY + deltaZ > shakeThreshold && !shakeCooldown){
+
+shakeCooldown = true;
+
+sendEmergencyCall();
+
+setTimeout(function(){
+shakeCooldown = false;
+},5000);
+
+}
+
+}
+
+lastX = acc.x;
+lastY = acc.y;
+lastZ = acc.z;
+
+});
+
+}
+
+function openCamera() {
+    // Create a container for the offline camera call
+    let cameraDiv = document.createElement("div");
+    cameraDiv.style.position = "fixed";
+    cameraDiv.style.top = 0;
+    cameraDiv.style.left = 0;
+    cameraDiv.style.width = "100%";
+    cameraDiv.style.height = "100%";
+    cameraDiv.style.backgroundColor = "black";
+    cameraDiv.style.zIndex = 9999;
+    cameraDiv.style.display = "flex";
+    cameraDiv.style.flexDirection = "column";
+    cameraDiv.style.justifyContent = "center";
+    cameraDiv.style.alignItems = "center";
+    document.body.appendChild(cameraDiv);
+
+    // Create video element
+    let video = document.createElement("video");
+    video.autoplay = true;
+    video.style.width = "80%";
+    video.style.height = "auto";
+    video.style.border = "2px solid #ff4d6d";
+    video.style.borderRadius = "10px";
+    cameraDiv.appendChild(video);
+
+    // Offline simulation message
+    let info = document.createElement("p");
+    info.innerText = "🎥 Video & 🎤 Audio call simulated (Offline Demo)";
+    info.style.color = "white";
+    info.style.fontSize = "18px";
+    info.style.marginTop = "15px";
+    cameraDiv.appendChild(info);
+
+    // Add End Call button
+    let endBtn = document.createElement("button");
+    endBtn.innerText = "End Call";
+    endBtn.style.marginTop = "20px";
+    endBtn.style.padding = "10px 20px";
+    endBtn.style.backgroundColor = "#ff4d6d";
+    endBtn.style.color = "white";
+    endBtn.style.border = "none";
+    endBtn.style.borderRadius = "5px";
+    endBtn.style.cursor = "pointer";
+    cameraDiv.appendChild(endBtn);
+
+    let stream;
+    navigator.mediaDevices.getUserMedia({ video: true, audio: true })
+    .then(s => {
+        stream = s;
+        video.srcObject = stream;
+        console.log("🎥 Camera & audio started (Offline simulation)");
+    })
+    .catch(err => {
+        alert("Error accessing camera/microphone: " + err);
+    });
+
+    endBtn.onclick = () => {
+        if(stream) stream.getTracks().forEach(track => track.stop());
+        document.body.removeChild(cameraDiv);
+        alert("📴 Offline call ended");
+    }
+}
+function logout(){
+showPage("loginPage")
+}
+function clearFields(){
+document.querySelectorAll("input").forEach(i=>i.value="")
+}
+// H key heartbeat alert
+// ---------- HEARTBEAT FEATURE ----------
+
+// Show heartbeat box only on Home Page
+function updateHeartbeatBox() {
+    const hbBox = document.getElementById("heartbeatBox");
+    if (!hbBox) return;
+    hbBox.style.display = document.getElementById("homePage").classList.contains("active") ? "block" : "none";
+    hbBox.querySelector("#heartbeatValue").innerText = heartbeat;
+}
+
+// Call this whenever page changes
+document.addEventListener("DOMContentLoaded", function(){
+updateHeartbeatBox();
+});
+// --- H key listener ---
+document.addEventListener("keydown", function(event) {
+    // Only trigger on Home Page
+    if (!document.getElementById("homePage").classList.contains("active")) return;
+
+    // Ignore typing in input fields
+    if (document.activeElement.tagName === "INPUT") return;
+
+    // H key pressed
+    if (event.key === "h" || event.key === "H") {
+        // Update heartbeat value to 120
+        heartbeat = 120;
+        document.getElementById("heartbeatValue").innerText = heartbeat;
+
+        // Show help/tension confirm
+       
+     let choice = confirm("⚠️ High Heartbeat Detected!\n\nPress OK for HELP\nPress Cancel for TENSION");
+        if (choice) {
+            alert("🚨 Emergency Help Activated!");
+            // Send location & call police (dummy)
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    let lat = position.coords.latitude;
+                    let lon = position.coords.longitude;
+                    alert(`📍 Location Sent to Control Room (Dummy)\nLatitude: ${lat}\nLongitude: ${lon}`);
+                    callPolice();
+                });
+            }
+        } else {
+            alert("😌 Stay calm. Everything is okay.");
+        }
+    }
+});
+
+// Optional: reset heartbeat to normal when navigating away from Home Page
+function resetHeartbeat() {
+    heartbeat = 70;
+    const hbBox = document.getElementById("heartbeatBox");
+    if (hbBox) hbBox.querySelector("#heartbeatValue").innerText = heartbeat;
+}
+function closeMap(){
+if(watchID !== null){
+navigator.geolocation.clearWatch(watchID);
+watchID = null;
+}
+if(map){
+map.remove();
+map = null;
+}
+
+showPage("homePage");
+
+}
+
+function sendEmergencyCall(){
+
+alert("🚨 Automatic Danger Detected!");
+
+if(navigator.geolocation){
+
+navigator.geolocation.getCurrentPosition(function(position){
+
+let lat = position.coords.latitude;
+let lon = position.coords.longitude;
+
+// Show location sent
+alert("📍 Location Sent to Control Room (Dummy)\nLatitude: " + lat + "\nLongitude: " + lon);
+
+// Call police
+callPolice();
+
+// After call message sent
+setTimeout(function(){
+
+alert("📡 Emergency message sent to Control Room (Dummy)");
+
+// Save final log
+
+},5000);
+
+});
+
+}else{
+
+alert("Location not available");
+
+}
+
+}
+
+function startParentMonitoring() {
+// Open Safety Map
+showPage("mapPage");
+setTimeout(startMap,500);
+
+// Get logged in user
+let username = document.getElementById("usernameDisplay").innerText;
+
+let users = JSON.parse(localStorage.getItem("users")) || [];
+
+let currentUser = users.find(u => u.username === username);
+
+let momNumber = currentUser ? currentUser.mom : "Not set";
+let dadNumber = currentUser ? currentUser.dad : "Not set";
+
+    // Step 1: Emergency Help
+    alert("🚨 Emergency Help Sent (Offline Demo)");
+
+    // Step 2: Live Location
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(function(position){
+            let lat = position.coords.latitude;
+            let lon = position.coords.longitude;
+             alert(`📍 Location Sent to Parents
+
+👩 Mom: ${momNumber}
+👨 Dad: ${dadNumber}
+
+Latitude: ${lat}
+Longitude: ${lon}`);
+ });
+    } else {
+        alert("📍 Location unavailable");
+    }
+
+    // Step 3: Video & Audio Call (Offline Simulation)
+    let cameraDiv = document.createElement("div");
+    cameraDiv.style.position = "fixed";
+    cameraDiv.style.top = 0;
+    cameraDiv.style.left = 0;
+    cameraDiv.style.width = "100%";
+    cameraDiv.style.height = "100%";
+    cameraDiv.style.backgroundColor = "black";
+    cameraDiv.style.zIndex = 9999;
+    cameraDiv.style.display = "flex";
+    cameraDiv.style.flexDirection = "column";
+    cameraDiv.style.justifyContent = "center";
+    cameraDiv.style.alignItems = "center";
+    document.body.appendChild(cameraDiv);
+
+    let video = document.createElement("video");
+    video.autoplay = true;
+    video.style.width = "80%";
+    video.style.border = "2px solid #ff4d6d";
+    video.style.borderRadius = "10px";
+    cameraDiv.appendChild(video);
+
+    let info = document.createElement("p");
+    info.innerText = "🎥 Video & 🎤 Audio call (Offline Simulation)";
+    info.style.color = "white";
+    info.style.fontSize = "18px";
+    info.style.marginTop = "10px";
+    cameraDiv.appendChild(info);
+
+    // Add End Call button
+    let endBtn = document.createElement("button");
+    endBtn.innerText = "End Call";
+    endBtn.style.marginTop = "20px";
+    endBtn.style.padding = "10px 20px";
+    endBtn.style.backgroundColor = "#ff4d6d";
+    endBtn.style.color = "white";
+    endBtn.style.border = "none";
+    endBtn.style.borderRadius = "5px";
+    endBtn.style.cursor = "pointer";
+    cameraDiv.appendChild(endBtn);
+
+    // Request camera & microphone
+    let stream;
+    navigator.mediaDevices.getUserMedia({video:true, audio:true})
+    .then(s => {
+        stream = s;
+        video.srcObject = stream;
+        console.log("🎥 Camera & audio started (Offline simulation)");
+    })
+    .catch(err => alert("Error accessing camera/microphone: " + err));
+
+    // End call action
+    endBtn.onclick = () => {
+        if(stream) stream.getTracks().forEach(track => track.stop());
+        document.body.removeChild(cameraDiv);
+        alert("📴 Video & Audio call ended (Offline Demo)");
+    };
+}
+
+function showPage(page){
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById(page).classList.add("active");
+    clearFields();
+const logoutBtn = document.querySelector("#homePage .logoutButton");
+    if(logoutBtn){
+        logoutBtn.style.display = (page === "homePage") ? "block" : "none";
+    }
+let hbBox = document.getElementById("heartbeatBox");
+if(hbBox){
+hbBox.style.display = (page === "homePage") ? "block" : "none";
+}
+    if(page === "homePage" && !voiceDetectionStarted){
+startAutoVoiceDetection();
+voiceDetectionStarted = true;
+}
+if(page === "mapPage"){
+
+            setTimeout(function() {
+
+      startMap();
+         if(map){
+         map.invalidateSize();
+      }
+  }, 500);  
+}
+}
+
+// -------- MAP + GEOFENCING --------
+
+
+
+function startMap(){
+
+if(watchID !== null){
+return;
+}
+
+watchID = navigator.geolocation.watchPosition(function(position){
+
+let lat = position.coords.latitude;
+let lon = position.coords.longitude;
+
+if(!map){
+
+map = L.map('map').setView([lat, lon], 15);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+maxZoom:19
+}).addTo(map);
+
+// show police stations
+policeStations.forEach(function(station){
+L.marker([station.lat, station.lon])
+.addTo(map)
+.bindPopup("🚓 " + station.name);
+});
+
+}
+
+// remove old markers
+if(userMarker){
+map.removeLayer(userMarker);
+}
+
+if(geoCircle){
+map.removeLayer(geoCircle);
+}
+
+if(nearestMarker){
+map.removeLayer(nearestMarker);
+}
+
+// add user marker
+userMarker = L.marker([lat, lon]).addTo(map);
+
+// draw safe zone
+geoCircle = L.circle([safeLat, safeLon],{
+color:'green',
+fillColor:'#0f0',
+fillOpacity:0.2,
+radius:safeRadius
+}).addTo(map);
+
+// center map
+map.panTo([lat, lon]);
+
+// find nearest police station
+let nearestStation = getNearestPolice(lat, lon);
+
+// show nearest police
+nearestMarker = L.marker([nearestStation.lat, nearestStation.lon])
+.addTo(map)
+.bindPopup("🚓 Nearest Police Station: " + nearestStation.name);
+
+// draw route
+if(routeLine){
+map.removeLayer(routeLine);
+}
+routeLine=L.polyline([
+[lat, lon],
+[nearestStation.lat, nearestStation.lon]
+],{color:"green", weight:4}).addTo(map);
+
+// check safe zone
+let distance = map.distance([lat,lon],[safeLat,safeLon]);
+
+if(distance > safeRadius && !outsideAlertSent){
+
+outsideAlertSent = true;
+
+alert("🚨 WARNING: You crossed the Safe Zone!");
+
+shareLocation();
+sendSOS();
+callPolice();
+
+}else if(distance <= safeRadius){
+
+outsideAlertSent = false;
+}
+}, function(error){
+alert("⚠️ Location Error: " + error.message);
+});
+
+}
+// -------- VOICE SOS FEATURE --------
+
+function startVoiceSOS(){
+if(!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)){
+alert("Voice recognition not supported in this browser");
+return;
+}
+
+voiceRecognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+let recognition = voiceRecognition;
+
+recognition.lang = "en-US";
+recognition.continuous = true;
+
+recognition.start();
+
+recognition.onresult = function(event){
+let speech = event.results[event.results.length-1][0].transcript.toLowerCase();
+
+
+if(speech.includes("help")){
+
+alert("🚨 HELP voice detected!");
+
+// Call police
+callPolice();
+
+// Send location
+navigator.geolocation.getCurrentPosition(function(position){
+
+let lat = position.coords.latitude;
+let lon = position.coords.longitude;
+
+alert("📍 Location Sent\nLatitude: "+lat+"\nLongitude: "+lon);
+
+});
+
+// Voice message
+let msg = new SpeechSynthesisUtterance(
+"Emergency detected. Calling police and sending location."
+);
+
+speechSynthesis.speak(msg);
+
+}
+
+};
+recognition.onend = function(){
+console.log("Voice recognition restarted");
+
+recognition.start();
+};
+}
+// -------- AUTO VOICE HELP DETECTION --------
+
+let autoVoiceRecognition = null;
+
+function startAutoVoiceDetection(){
+
+if(!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)){
+return;
+}
+
+let recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+
+recognition.lang = "en-US";
+recognition.continuous = true;
+
+recognition.start();
+
+
+recognition.onresult = function(event){
+
+let speech = event.results[event.results.length-1][0].transcript.toLowerCase();
+
+if(speech.includes("help") ||
+speech.includes("save me") ||
+speech.includes("emergency")
+){
+
+alert("🚨 Voice HELP detected!");
+
+sendEmergencyCall();
+
+}
+
+
+};
+autoVoiceRecognition.onend = function(){
+autoVoiceRecognition.start();
+};
+
+}
+
+
+    </script>
+
+</body>
+</html> 
